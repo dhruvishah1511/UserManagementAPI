@@ -1,0 +1,52 @@
+@UserManagementAPI_HostAddress = http://localhost:5125
+@Token = techhive-admin-token
+
+GET {{UserManagementAPI_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "name": "Jordan Lee",
+  "email": "jordan.lee@techhive.com",
+  "role": "User",
+  "phoneNumber": "+1-555-0199",
+  "isActive": true
+}
+
+###
+
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "name": "Ava Thompson",
+  "email": "ava.thompson@techhive.com",
+  "role": "Admin",
+  "phoneNumber": "+1-555-0101",
+  "isActive": true
+}
+
+###
+
+DELETE {{UserManagementAPI_HostAddress}}/api/users/3
+Authorization: Bearer {{Token}}
